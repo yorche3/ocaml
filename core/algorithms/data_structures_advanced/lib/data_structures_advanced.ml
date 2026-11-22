@@ -128,10 +128,15 @@ module Graph = struct
       if label = n.label then Some { n with neighbors = new_neighbors }
       else Some { n with next_vertex = update_neighbors label new_neighbors n.next_vertex }
 
+  let rec has_neighbor label neighbors =
+    match neighbors with
+    | [] -> false
+    | h :: t -> label = h || has_neighbor label t
+
   let add_edge graph u v =
     match (find_vertex u graph.vertices, find_vertex v graph.vertices) with
     | Some u_vertex, Some _->
-      if List.mem v u_vertex.neighbors then 
+      if has_neighbor v u_vertex.neighbors then
         (true, graph)
       else
         let new_neighbors = insert_sorted v u_vertex.neighbors in
@@ -141,7 +146,7 @@ module Graph = struct
 
   let has_edge graph u v =
     match (find_vertex u graph.vertices, find_vertex v graph.vertices) with
-    | Some u_vertex, Some _ -> List.mem v u_vertex.neighbors
+    | Some u_vertex, Some _ -> has_neighbor v u_vertex.neighbors
     | _ -> false
 
   let get_neighbors graph u =
