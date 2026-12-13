@@ -2,7 +2,7 @@
 
 Implementaciones de la [Fase 1 — Algoritmos Puros](https://yorche3.github.io/programming_languages/ROADMAP/#fase-1--algoritmos-puros--algorithms-pure-) en **OCaml**: ordenamientos elementales, estructuras de datos propias, ordenamientos óptimos y distribuidos, y búsqueda.
 
-Los módulos de esta fase trabajan sobre `int array`, que en OCaml **es mutable**, **se indexa desde 0** y **no admite `null`/`nil`**.
+Los módulos de esta fase trabajan sobre `int array`, que en OCaml **es mutable**, **se indexa desde 0** y **no admite `null`/`nil`**. `efficient_sort` es la excepción de representación: ordena `int list option`, donde `None` es la entrada ausente y `Some []` la secuencia vacía presente.
 
 ---
 
@@ -13,6 +13,7 @@ Los módulos de esta fase trabajan sobre `int array`, que en OCaml **es mutable*
 | [`naive_sort/`](naive_sort/) | [05_Naive_Sort](https://yorche3.github.io/programming_languages/core/algorithms/05_Naive_Sort/) | `dune runtest` + Alcotest | 3 | ✅ |
 | [`data_structures_basics/`](data_structures_basics/) | [06_Data_Structures_Basics](https://yorche3.github.io/programming_languages/core/algorithms/06_Data_Structures_Basics/) | `dune runtest` + Alcotest | 4 | ✅ |
 | [`data_structures_advanced/`](data_structures_advanced/) | [07_Data_Structures_Advanced](https://yorche3.github.io/programming_languages/core/algorithms/07_Data_Structures_Advanced/) | `dune runtest` + Alcotest | 24 | ✅ |
+| [`efficient_sort/`](efficient_sort/) | [08_Efficient_Sort](https://yorche3.github.io/programming_languages/core/algorithms/08_Efficient_Sort/) | `dune runtest` + Alcotest | 13 | ✅ |
 
 ---
 
@@ -42,18 +43,32 @@ algorithms/
 │   │   ├── dune                       # Test ejecutable con alcotest
 │   │   └── test_data_structures_basics.ml  # 4 tests
 │   └── README.md
-└── data_structures_advanced/          # 07_Data_Structures_Advanced
-    ├── dune-project                   # (lang dune 3.24) + (name data_structures_advanced)
+├── data_structures_advanced/          # 07_Data_Structures_Advanced
+│   ├── dune-project                   # (lang dune 3.24) + (name data_structures_advanced)
+│   ├── lib/
+│   │   ├── dune                       # Librería data_structures_advanced
+│   │   ├── data_structures_advanced.ml  # TreeNode, BinaryTree, Graph
+│   │   └── data_structures_advanced.mli # Interfaz del módulo
+│   ├── bin/
+│   │   ├── dune                       # Ejecutable
+│   │   └── main.ml                    # Punto de entrada
+│   ├── test/
+│   │   ├── dune                       # Test ejecutable con alcotest
+│   │   └── test_data_structures_advanced.ml # 24 tests
+│   └── README.md
+└── efficient_sort/                    # 08_Efficient_Sort
+    ├── dune-project                   # (lang dune 3.24) + (name efficient_sort)
+    ├── efficient_sort.opam            # Manifiesto generado por Dune
     ├── lib/
-    │   ├── dune                       # Librería data_structures_advanced
-    │   ├── data_structures_advanced.ml  # TreeNode, BinaryTree, Graph
-    │   └── data_structures_advanced.mli # Interfaz del módulo
+    │   ├── dune                       # Librería efficient_sort
+    │   ├── efficient_sort.ml          # quick_sort, merge_sort, heap_sort, red_black_tree_sort
+    │   └── efficient_sort.mli         # Interfaz y superficie de prueba del heap y del árbol
     ├── bin/
     │   ├── dune                       # Ejecutable
     │   └── main.ml                    # Punto de entrada
     ├── test/
     │   ├── dune                       # Test ejecutable con alcotest
-    │   └── test_data_structures_advanced.ml # 24 tests
+    │   └── test_efficient_sort.ml     # 13 tests en 4 grupos
     └── README.md
 ```
 
@@ -76,6 +91,7 @@ algorithms/
 | **Naming** | `snake_case` para funciones (`selection_sort`), igual que la especificación; módulo en `PascalCase` generado por Dune |
 | **Mutabilidad del array** | `int array` es mutable: `arr.(i) <- v`, con lectura `arr.(i)` |
 | **Nulabilidad** | `int array` no admite `null`/`nil`; el caso nulo no es representable y se omite |
+| **Representación de `efficient_sort`** | Ordena `int list option`: `None` es la entrada ausente y `Some []` la secuencia vacía presente; no muta la entrada y devuelve listas nuevas |
 | **Sin `break`** | La salida temprana de bubble se expresa como condición del `while` externo |
 | **Comparación de arrays** | *Testable* `Alcotest.array Alcotest.int`; `=` también compara contenidos |
 | **Artefactos** | `_build/` y los `*.cmi`/`*.annot` — cubiertos por el `.gitignore` de la raíz de `ocaml/` |
@@ -95,6 +111,10 @@ dune runtest
 
 # Data Structures Advanced Tests
 cd data_structures_advanced
+dune runtest
+
+# Efficient Sort Tests
+cd efficient_sort
 dune runtest
 ```
 

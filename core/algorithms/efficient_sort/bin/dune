@@ -1,0 +1,4 @@
+(executable
+ (public_name efficient_sort)
+ (name main)
+ (libraries efficient_sort))
