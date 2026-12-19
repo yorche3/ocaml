@@ -1,31 +1,6 @@
-(** Ordenamientos por comparación del módulo 08 (spec [08_Efficient_Sort.md]).
-
-    Contrato: una entrada ausente ([None]) devuelve ausencia; una entrada vacía devuelve una
-    secuencia vacía presente. Sin excepciones para validar las entradas.
-
-    Adaptación declarada (F5, V2 funcional): las secuencias públicas son [int list], inmutables,
-    así que las cuatro operaciones devuelven una lista nueva y **no** mutan su entrada. Cada
-    algoritmo conserva su estrategia:
-
-    - [quick_sort]: tres grupos (menor, igual, mayor) sobre la lista, según la guía §3.3. El
-      grupo igual no se ordena y conserva todas sus apariciones. Pivote obtenido por recorrido
-      al medio: [O(n)] por nivel, no acceso indexado constante.
-    - [merge_sort]: división a la mitad y fusión con acumulador invertido (§4.2), que es de cola.
-      Estable: la izquierda gana en igualdad.
-    - [heap_sort]: buffer mutable local ([int array]) para el max-heap plano, con [sift_down]
-      iterativo; el buffer no se expone y la entrada no se toca.
-    - [red_black_tree_sort]: LLRB persistente (§6.1). Cada inserción reconstruye [O(log d)] nodos
-      y comparte los subárboles; la emisión usa un acumulador con [::] sobre el recorrido
-      derecha-nodo-izquierda (§6.4) y cuesta [Θ(n)].
-
-    Costes: quick [O(n log n)] en promedio y [O(n^2)] en el peor caso, con partición lineal por
-    nivel; merge [O(n log n)] en todos los casos con buffer auxiliar [O(n)]; heap [O(n log n)]
-    con [O(1)] auxiliar sobre el buffer local y construcción bottom-up [O(n)]; árbol
-    [O(n log(d + 1))] de construcción y [Θ(n)] de emisión.
-
-    La superficie de prueba ([heap_build], [sift_down], [rb_empty]/[rb_insert]/[rb_to_sequence]/
-    [rb_root]) no es API de dominio adicional: existe para verificar las invariantes del heap y
-    del árbol desde [test/]. *)
+(* Ordenamientos por comparación del módulo 08. El contrato y las cotas están en
+   el README; aquí solo queda lo propio de OCaml: [None] es la ausencia, las
+   listas son inmutables y el heap trabaja sobre un [int array] mutable local. *)
 
 (* ===== Quick Sort: tres grupos sobre listas inmutables ===== *)
 
